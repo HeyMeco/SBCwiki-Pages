@@ -1,0 +1,54 @@
+# Rockchip/RK3588C specifications, rendered by {{< soc-specs >}} in _index.md.
+# Schema: layouts/shortcodes/soc-specs.html in the SBCwiki repo. Numbers are bare, in the unit the key names.
+# Source: Rockchip RK3588C Datasheet V1.4 (https://rockchip.fr/RK3588C%20datasheet%20V1.4.pdf).
+
+parts:
+  - name: "Rockchip RK3588C"
+    process_nm: 8
+    process_note: "LP"
+    cpu:
+      clusters:
+        - { cores: 4, core: "Cortex-A76", max_ghz: 2.4 }
+        - { cores: 4, core: "Cortex-A55", max_ghz: 1.8 }
+      cache: [{ level: "L3", mb: 3 }]
+    mcu:
+      - { cores: 3, core: "Cortex-M0", note: "PMU, NPU, and DDR domains" }
+    memory:
+      types: ["LPDDR4", "LPDDR4X"]
+      bus_bits: 64
+      channels: 4
+      max_gb: 32
+      notes: "No LPDDR5 support"
+    gpu:
+      name: "Mali-G610 MP4"
+      vendor_apis: { opengl_es: "1.1/2.0/3.2", vulkan: "1.2", opencl: "2.2" }
+    npu:
+      tops: 6
+      tops_precision: "INT8"
+      datatypes: ["INT4", "INT8", "INT16", "FP16"]
+    vpu:
+      decode:
+        - { res: "8K", fps: 60, codecs: ["H.265", "VP9", "AVS2"] }
+        - { res: "8K", fps: 30, codecs: ["H.264"] }
+        - { res: "4K", fps: 60, codecs: ["AV1"] }
+      encode:
+        - { res: "8K", fps: 30, codecs: ["H.264", "H.265"] }
+    camera: ["1× DVP (8/10/12/16-bit, BT.601/BT.656/BT.1120; no MIPI CSI or 48 MP ISP)"]
+    display:
+      max: "8K@60 (HDMI 2.1) + 4K@60 (HDMI 2.0/eDP 1.4)"
+      outputs: ["HDMI 2.1 TX", "HDMI 2.0 / eDP 1.4 TX combo", "DP 1.4a (combo with USB 3.1)"]
+    storage: ["eMMC 5.1", "SD 3.0", "FSPI"]
+    pcie:
+      - { count: 1, gen: 3, lanes: 4, note: "bifurcatable" }
+      - { count: 3, gen: "2.1", lanes: 1, note: "Combo PIPE PHYs shared with SATA / USB 3.1" }
+    sata: { count: 3, gen: "3.0", note: "shared with Combo PIPE PHYs" }
+    usb:
+      - { count: 1, version: "3.1 Gen1", note: "OTG / DP Alt Mode" }
+      - { count: 1, version: "3.1 Gen1", note: "Host, combo with PCIe/SATA" }
+      - { count: 1, version: "2.0", note: "OTG" }
+      - { count: 2, version: "2.0", note: "Host" }
+    ethernet:
+      - { count: 2, gbps: 1, note: "GMAC RGMII/RMII" }
+    io: ["SDIO 3.0", "5× SPI", "9× I2C", "10× UART"]
+    package: "FCCSP766L (17 × 19 mm, 0.6/0.65 mm pitch)"
+    temperature: "0 °C to 80 °C (TA)"

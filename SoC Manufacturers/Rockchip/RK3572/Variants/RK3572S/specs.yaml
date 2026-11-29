@@ -1,0 +1,38 @@
+# Rockchip/RK3572S specifications, rendered by {{< soc-specs >}} in _index.md.
+# Schema: layouts/shortcodes/soc-specs.html in the SBCwiki repo. Numbers are bare, in the unit the key names.
+# Source: rockchip-linux/kernel develop-6.12 (arch/arm64/boot/dts/rockchip/rk3572s.dtsi, derived from rk3572.dtsi).
+
+parts:
+  - name: "Rockchip RK3572S"
+    process_nm: 8
+    cpu:
+      clusters:
+        - { cores: 2, core: "Cortex-A73" }
+        - { cores: 6, core: "Cortex-A53" }
+    memory:
+      types:
+        - { type: "LPDDR4", mts: 4266 }
+        - { type: "LPDDR4X", mts: 4266 }
+        - { type: "LPDDR5", mts: 5500 }
+        - { type: "LPDDR5X", mts: 5500 }
+      bus_bits: 32
+      max_gb: 16
+    gpu:
+      name: "Mali-G310 v2 MC1"
+      vendor_apis: { opengl_es: "1.1/2.0/3.2", vulkan: "1.4", opencl: "3.0" }
+    vpu:
+      decode:
+        - { res: "8K", fps: 30, codecs: ["H.265", "VP9", "AV1", "AVS2"], note: "or 4K@120fps" }
+        - { res: "4K", fps: 60, codecs: ["H.264"] }
+      encode:
+        - { res: "4K", fps: 40, codecs: ["H.264", "H.265"] }
+    display:
+      max: "Single display pipeline (VP0; VP1/VOPL removed)"
+      outputs: ["HDMI 2.1", "eDP 1.3", "MIPI DSI 1.2", "Parallel RGB"]
+    storage: ["UFS 2.0", "eMMC 5.1", "SD 3.0", "FSPI"]
+    pcie:
+      - { count: 1, gen: "2.1", note: "pcie0 only (pcie1 removed)" }
+    usb:
+      - { count: 2, version: "3.0/2.0", note: "usb0, usb1" }
+    other:
+      - { name: "Removed vs RK3572", value: "No NPU, no GMAC Ethernet (gmac0/gmac1), no SATA, no CAN (can0–can3), no DSMC, no EBC (E-ink), no VP1/VOPL" }

@@ -1,0 +1,30 @@
+# Rockchip/RK3568J specifications, rendered by {{< soc-specs >}} in _index.md.
+# Schema: layouts/shortcodes/soc-specs.html in the SBCwiki repo. Numbers are bare, in the unit the key names.
+# Source: Rockchip RK3568J Datasheet V2.4 (https://rockchip.fr/RK3568J%20datasheet%20V2.4.pdf).
+
+parts:
+  - name: "Rockchip RK3568J"
+    process_nm: 22
+    cpu:
+      clusters:
+        - { cores: 4, core: "Cortex-A55", max_ghz: 1.8, note: "industrial rating" }
+      notes: "32 KB L1I + 32 KB L1D per core (with ECC), 512 KB shared L3 (with ECC)"
+    memory:
+      types: ["DDR3", "DDR3L", "DDR4", "LPDDR2", "LPDDR3", "LPDDR4", "LPDDR4X"]
+      bus_bits: 32
+      ecc: true
+    gpu:
+      name: "Mali-G52 2EE"
+      max_mhz: 800
+      vendor_apis: { opengl_es: "1.1/2.0/3.2", vulkan: "1.1", opencl: "2.0" }
+    npu:
+      tops: 1
+      tops_precision: "INT8"
+      datatypes: ["INT8", "INT16", "FP16", "BFP16"]
+    vpu:
+      decode:
+        - { res: "4K", fps: 60, codecs: ["H.264", "H.265", "VP9"] }
+      encode:
+        - { res: "1080p", fps: 60, codecs: ["H.264", "H.265"] }
+    package: "FCCSP636L (19 × 19 mm, 0.65 mm pitch)"
+    temperature: "-40 °C to 85 °C (TA)"

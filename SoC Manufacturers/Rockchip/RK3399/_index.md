@@ -1,5 +1,5 @@
 ---
-weight: 10
+weight: 80
 title: Rockchip RK3399
 soc:
 - RK3399

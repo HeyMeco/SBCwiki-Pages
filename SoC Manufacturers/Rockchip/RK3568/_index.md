@@ -1,5 +1,5 @@
 ---
-weight: 6
+weight: 30
 title: Rockchip RK3568
 #bookCollapseSection: true
 soc-series:
@@ -43,9 +43,12 @@ summary: Rockchip RK3568 mid-range ARM processor - Quad-core Cortex-A55 up to 2G
 
 ## Variants
 
-- RK3568J | Industrial Grade Version
+- [RK3568B2](variants/rk3568b2/) — revised silicon stepping
+- [RK3568J](variants/rk3568j/) — industrial grade (-40 °C to 85 °C)
+- [RK3568M](variants/rk3568m/) — automotive grade (-40 °C to 85 °C)
 
 ## Documentation
+- [RK3568 Datasheet V2.4](assets/RK3568-Datasheet-V2.4.pdf)
 - Technical Reference Manual
 
 ---

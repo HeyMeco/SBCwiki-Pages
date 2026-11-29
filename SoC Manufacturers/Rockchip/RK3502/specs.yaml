@@ -1,0 +1,28 @@
+# Rockchip/RK3502 specifications, rendered by {{< soc-specs >}} in _index.md.
+# Schema: layouts/shortcodes/soc-specs.html in the SBCwiki repo. Numbers are bare, in the unit the key names.
+# Source: Rockchip RK3502G2 Datasheet V1.1 (https://rockchip.fr/RK3502G2%20datasheet%20V1.1.pdf).
+
+parts:
+  - name: "Rockchip RK3502G2"
+    process_nm: 22
+    cpu:
+      clusters:
+        - { cores: 3, core: "Cortex-A7" }
+      notes: "Armv7-A, Neon, VFPv4-D32; 16 KB L1I + 16 KB L1D per core, 128 KB shared L2"
+    mcu:
+      - { cores: 1, core: "Cortex-M0", note: "Armv6-M real-time core" }
+    memory:
+      types: ["DDR3L"]
+      notes: "Integrated 128 MB SiP DDR3L; 48 KB internal SRAM"
+    camera: ["DVP (RGB888 / RGB565 / YUV422 via FLEXBUS)"]
+    storage: ["eMMC 4.51", "SD 3.0 / MMC 4.51", "SPI NOR/NAND Flash (x1/x2/x4)"]
+    usb:
+      - { count: 2, version: "2.0", note: "OTG" }
+    audio: ["5× SAI (I2S/PCM/TDM)", "PDM (5-wire / 4 data lanes)", "Audio DSM", "Audio ADC", "ASRC"]
+    io: ["FLEXBUS", "SDIO 3.0", "3× SPI", "3× I2C", "6× UART", "12× PWM", "Touch Key", "SARADC"]
+    security: ["Arm TrustZone", "Secure System"]
+    package: "QFN128L (12.3 × 12.3 mm, 0.35 mm pitch)"
+    temperature: "-20 °C to 80 °C (TA)"
+    other:
+      - { name: "2D Graphics", value: "2D hardware graphics engine; no 3D GPU" }
+      - { name: "Target", value: "Robot vacuums and smart appliances" }

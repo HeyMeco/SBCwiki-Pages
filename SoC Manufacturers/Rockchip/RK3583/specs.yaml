@@ -1,0 +1,27 @@
+# Rockchip/RK3583 specifications, rendered by {{< soc-specs >}} in _index.md.
+# Schema: layouts/shortcodes/soc-specs.html in the SBCwiki repo. Numbers are bare, in the unit the key names.
+# Source: rockchip-linux/rkbin (RK3583MINIALL.ini) and U-Boot RK3588 OTP binning support.
+
+parts:
+  - name: "Rockchip RK3583"
+    process_nm: 8
+    process_note: "LP"
+    cpu:
+      clusters:
+        - { cores: 2, core: "Cortex-A76" }
+        - { cores: 4, core: "Cortex-A55" }
+      notes: "Harvested RK3588-family silicon; active cores/blocks determined by OTP fuses"
+    memory:
+      types:
+        - { type: "LPDDR4", mts: 3696 }
+        - { type: "LPDDR4X", mts: 3696 }
+        - { type: "LPDDR5", mts: 4224 }
+      bus_bits: 64
+      notes: "rkbin uses rk3588_ddr_lp4_1848MHz_lp5_2112MHz init blob"
+    npu:
+      tops: 5
+      tops_precision: "INT8"
+      notes: "Harvested RK3588 NPU block; exact active cores depend on OTP binning"
+    other:
+      - { name: "3D GPU", value: "Disabled / harvested (headless RK3588-family bin)" }
+      - { name: "Lineage", value: "Sibling binned variant of RK3582 / RK3588S" }

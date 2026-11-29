@@ -1,5 +1,5 @@
 ---
-weight: 5
+weight: 25
 title: Rockchip RK3572
 #bookCollapseSection: true
 soc-series:
@@ -53,9 +53,15 @@ Thermals on the show floor were notably mild — the package stayed warm rather 
 
 ---
 
+## Variants
+
+- [RK3572S](variants/rk3572s/) — stripped-down variant in Linux 6.12 (no NPU, GMAC, SATA, CAN, DSMC, EBC, or secondary display pipe)
+- [RK3572J](variants/rk3572j/) — industrial grade (-40 °C to 85 °C)
+- [RK3572M](variants/rk3572m/) — automotive grade (cockpit / smart display)
+
 ## Documentation
 - [Official RK3572 announcement (Rockchip, 8 May 2026)](https://www.rock-chips.com/a/cn/news/rockchip/2026/0508/2168.html)
-- [RK3572 Datasheet V1.1](https://rockchip.fr/RK3572%20datasheet%20V1.1.pdf)
+- [RK3572 Datasheet V1.1](assets/RK3572-Datasheet-V1.1.pdf)
 - Technical Reference Manual
 
 ---

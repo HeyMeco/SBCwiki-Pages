@@ -1,5 +1,5 @@
 ---
-weight: 11
+weight: 85
 title: Rockchip RK3328
 soc:
 - RK3328

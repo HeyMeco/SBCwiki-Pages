@@ -1,0 +1,38 @@
+# Rockchip/RK3539 specifications, rendered by {{< soc-specs >}} in _index.md.
+# Schema: layouts/shortcodes/soc-specs.html in the SBCwiki repo. Numbers are bare, in the unit the key names.
+# Source: Rockchip RK3539 Datasheet V1.0 (https://rockchip.fr/RK3539%20datasheet%20V1.0.pdf).
+
+parts:
+  - name: "Rockchip RK3539"
+    cpu:
+      clusters:
+        - { cores: 4, core: "Cortex-A55" }
+      notes: "Neon and FPU; 32 KB L1I + 32 KB L1D per core, 64 KB L2 per core, 512 KB shared L3"
+    mcu:
+      - { cores: 1, core: "RISC-V", note: "PMU domain with dedicated mailbox and watchdog" }
+    memory:
+      types: ["DDR3", "DDR3L", "DDR4", "LPDDR3", "LPDDR4", "LPDDR4X"]
+      bus_bits: 32
+      max_gb: 4
+    gpu:
+      name: "Mali-G310"
+      vendor_apis: { opengl_es: "1.1/2.0/3.2", vulkan: "1.2", opencl: "2.0" }
+    vpu:
+      decode:
+        - { res: "4K", fps: 60, codecs: ["AV1", "H.265", "VP9", "H.264"] }
+        - { res: "1080p", fps: 60, codecs: ["VP8", "VC-1"] }
+      notes: "Hardware JPEG decoder; VDPP video enhancement and 2D RGA engine"
+    display:
+      max: "4K@60 10-bit"
+      outputs: ["HDMI 2.1 (4K@60 10-bit, HDR10+, HDCP 1.4/2.3)", "CVBS (NTSC/PAL)"]
+    storage: ["eMMC 5.1 (HS400, CMD Queue)", "SD 3.0 / MMC 4.51", "NANDC", "SPI Flash"]
+    usb:
+      - { count: 1, version: "2.0", note: "DRD" }
+      - { count: 1, version: "2.0", note: "Host" }
+    ethernet:
+      - { count: 1, gbps: 1, note: "GMAC RGMII/RMII" }
+      - { count: 1, gbps: 0.1, note: "MAC with integrated PHY (RMII)" }
+    audio: ["2× 2-ch SAI (I2S/PCM)", "1× 8-ch SAI (I2S/PCM/TDM)", "HDMI SAI", "PDM", "S/PDIF", "Audio Codec"]
+    io: ["SDIO 3.0", "2× SPI", "6× I2C", "6× UART", "SARADC"]
+    package: "FBGA434L (13.3 × 13.5 mm, 0.65/0.6 mm pitch)"
+    temperature: "0 °C to 80 °C (TA)"

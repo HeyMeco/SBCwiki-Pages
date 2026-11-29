@@ -1,0 +1,15 @@
+# Rockchip/RK3503 specifications, rendered by {{< soc-specs >}} in _index.md.
+# Schema: layouts/shortcodes/soc-specs.html in the SBCwiki repo. Numbers are bare, in the unit the key names.
+# Source: rockchip-linux/kernel develop-6.12 (arch/arm/boot/dts/rockchip/rk3503.dtsi includes rk3506.dtsi).
+
+parts:
+  - name: "Rockchip RK3503"
+    process_nm: 22
+    cpu:
+      clusters:
+        - { cores: 3, core: "Cortex-A7" }
+      notes: "Shares RK3506 base silicon (rk3503.dtsi includes rk3506.dtsi); also appears as RK3503G SiP variant in Rockchip BSP"
+    mcu:
+      - { cores: 1, core: "Cortex-M0" }
+    other:
+      - { name: "Lineage", value: "OEM RK3506-family derivative (no standalone public datasheet)" }

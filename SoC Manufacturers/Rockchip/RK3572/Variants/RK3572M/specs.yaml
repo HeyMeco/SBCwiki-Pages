@@ -1,0 +1,37 @@
+# Rockchip/RK3572M specifications, rendered by {{< soc-specs >}} in _index.md.
+# Schema: layouts/shortcodes/soc-specs.html in the SBCwiki repo. Numbers are bare, in the unit the key names.
+# Source: Rockchip automotive roadmap and RK3572 base platform specs.
+
+parts:
+  - name: "Rockchip RK3572M"
+    process_nm: 8
+    cpu:
+      clusters:
+        - { cores: 2, core: "Cortex-A73" }
+        - { cores: 6, core: "Cortex-A53" }
+    memory:
+      types:
+        - { type: "LPDDR4", mts: 4266 }
+        - { type: "LPDDR4X", mts: 4266 }
+        - { type: "LPDDR5", mts: 5500 }
+        - { type: "LPDDR5X", mts: 5500 }
+      bus_bits: 32
+      max_gb: 16
+    gpu:
+      name: "Mali-G310 v2 MC1"
+      vendor_apis: { opengl_es: "1.1/2.0/3.2", vulkan: "1.4", opencl: "3.0" }
+    npu:
+      tops_sparse: 4
+      tops_precision: "INT8"
+      datatypes: ["INT4", "INT8", "INT16", "FP4", "FP8", "FP16", "BF16"]
+    vpu:
+      decode:
+        - { res: "8K", fps: 30, codecs: ["H.265", "VP9", "AV1", "AVS2"], note: "or 4K@120fps" }
+        - { res: "4K", fps: 60, codecs: ["H.264"] }
+      encode:
+        - { res: "4K", fps: 40, codecs: ["H.264", "H.265"] }
+    storage: ["UFS 2.0", "eMMC 5.1", "SD 3.0", "FSPI"]
+    ethernet:
+      - { count: 2, gbps: 1 }
+    other:
+      - { name: "Grade", value: "Automotive (cockpit / smart display)" }

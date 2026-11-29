@@ -1,5 +1,5 @@
 ---
-weight: 7
+weight: 35
 title: Rockchip RK3566
 #bookCollapseSection: true
 soc-series:
@@ -35,7 +35,13 @@ summary: Rockchip RK3566 mid-range ARM processor - Quad-core Cortex-A55 up to 1.
 
 ---
 
+## Variants
+
+- [RK3566Pro](variants/rk3566pro/) — Rockchip BSP derivative (removes eDP, updates RKISP/USB PIPE)
+- [RK3566T](variants/rk3566t/) — lower-clocked bin (~1.4 GHz, mainline Linux supported)
+
 ## Documentation
+- [RK3566 Datasheet V1.5](assets/RK3566-Datasheet-V1.5.pdf)
 - Technical Reference Manual
 
 ---

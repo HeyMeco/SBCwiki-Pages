@@ -1,0 +1,54 @@
+# Rockchip/RK3562J specifications, rendered by {{< soc-specs >}} in _index.md.
+# Schema: layouts/shortcodes/soc-specs.html in the SBCwiki repo. Numbers are bare, in the unit the key names.
+# Source: Rockchip RK3562J Datasheet V2.2 (https://rockchip.fr/RK3562J%20datasheet%20V2.2.pdf).
+
+parts:
+  - name: "Rockchip RK3562J"
+    process_nm: 22
+    cpu:
+      clusters:
+        - { cores: 4, core: "Cortex-A53", base_ghz: 1.2, max_ghz: 1.8, note: "industrial normal / overdrive" }
+    mcu:
+      - { cores: 2, core: "Cortex-M0", note: "1× BUS_M0 (16 KB cache) in VD_LOGIC + 1× PMU_M0 in VD_PMU" }
+    memory:
+      types:
+        - { type: "DDR3", mts: 2133 }
+        - { type: "DDR3L", mts: 2133 }
+        - { type: "LPDDR3", mts: 2133 }
+        - { type: "DDR4", mts: 2666 }
+        - { type: "LPDDR4", mts: 2666 }
+        - { type: "LPDDR4X", mts: 2666 }
+      bus_bits: 32
+      max_gb: 8
+    gpu:
+      name: "Mali-G52 2EE"
+      vendor_apis: { opengl_es: "1.1/2.0/3.2", vulkan: "1.1", opencl: "2.0" }
+    npu:
+      tops: 1
+      tops_precision: "INT8"
+      datatypes: ["INT4", "INT8", "INT16", "FP16", "BF16", "TF32"]
+    vpu:
+      decode:
+        - { res: "4K", fps: 30, codecs: ["H.265", "VP9"] }
+        - { res: "1080p", fps: 60, codecs: ["H.264"] }
+      encode:
+        - { res: "1080p", fps: 60, codecs: ["H.264"] }
+    isp:
+      max_mp: 13
+    camera: ["2× MIPI CSI-2 RX (up to 4-lane, 2.5 Gbps/lane)"]
+    display:
+      max: "2048×1080@60"
+      outputs: ["MIPI DSI (4-lane)", "LVDS", "RGB (up to 2048×1080@60)", "BT.656 / BT.1120"]
+    storage: ["eMMC 5.1", "SD 3.0 / MMC 4.51", "FSPI"]
+    pcie:
+      - { count: 1, gen: "2.1", lanes: 1, note: "Multi-PHY shared with USB 3.0" }
+    usb:
+      - { count: 1, version: "3.0", note: "DRD, Multi-PHY shared with PCIe 2.1" }
+      - { count: 1, version: "2.0", note: "Host" }
+    ethernet:
+      - { count: 1, gbps: 1, note: "GMAC RGMII/RMII" }
+      - { count: 1, gbps: 0.1, note: "MAC RMII" }
+    can: { count: 2 }
+    io: ["SDIO 3.0", "3× SPI", "6× I2C", "10× UART"]
+    package: "FCCSP478L (13.9 × 13.9 mm, 0.5/0.65 mm pitch)"
+    temperature: "-40 °C to 85 °C (TA)"

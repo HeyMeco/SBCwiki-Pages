@@ -1,5 +1,5 @@
 ---
-weight: 8
+weight: 50
 title: Rockchip RK3528
 #bookCollapseSection: true
 soc-series:
@@ -38,8 +38,12 @@ seeAlso:
 
 ---
 
+## Variants
+
+- [RK3528A](variants/rk3528a/) — higher-binned revision (up to 2.0 GHz)
+
 ## Documentation
-- [RK3528 Datasheet (FriendlyElec wiki)](https://wiki.friendlyelec.com/wiki/images/7/70/Rockchip_RK3528_Datasheet_V1.2-20240410.pdf)
+- [RK3528 Datasheet V1.4](assets/RK3528-Datasheet-V1.4.pdf)
 - Technical Reference Manual
 
 ---

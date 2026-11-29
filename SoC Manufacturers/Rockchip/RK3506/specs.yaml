@@ -1,0 +1,114 @@
+# Rockchip/RK3506 specifications, rendered by {{< soc-specs >}} in _index.md.
+# Schema: layouts/shortcodes/soc-specs.html in the SBCwiki repo. Numbers are bare, in the unit the key names.
+# Sources: Rockchip RK3506B V1.4, RK3506G1 V1.5, RK3506G2 V1.5, and RK3506J V1.3 datasheets (rockchip.fr).
+
+label: "Variant"
+parts:
+  - name: "Rockchip RK3506B"
+    process_nm: 22
+    cpu:
+      clusters:
+        - { cores: 3, core: "Cortex-A7", max_ghz: 1.5 }
+      notes: "Armv7-A, Neon, VFPv4-D32; 16 KB L1I + 16 KB L1D per core, 128 KB shared L2"
+    mcu:
+      - { cores: 1, core: "Cortex-M0", note: "Armv6-M real-time core" }
+    memory:
+      types:
+        - { type: "DDR2", mts: 903 }
+        - { type: "DDR3", mts: 1500 }
+        - { type: "DDR3L", mts: 1500 }
+      bus_bits: 16
+      max_gb: 1
+      notes: "External 16-bit DRAM, 1 rank"
+    display:
+      max: "720p (2D RGA engine, no 3D GPU)"
+      outputs: ["Parallel/Serial MCU/RGB LCD (up to 24-bit RGB888)", "MIPI DSI (2-lane, 1.5 Gbps/lane)", "QSPI"]
+    storage: ["eMMC 4.51", "SD 3.0 / MMC 4.51", "SPI NOR/NAND Flash"]
+    usb:
+      - { count: 2, version: "2.0", note: "OTG" }
+    ethernet:
+      - { count: 2, gbps: 0.1, note: "RMII with IEEE 1588 PTP" }
+    can: { count: 2, fd: true }
+    audio: ["5× SAI (I2S/PCM/TDM)", "PDM (8-ch)", "S/PDIF", "Audio DSM", "Audio ADC", "ASRC"]
+    io: ["Rockchip Matrix IO (RM_IO)", "DSMC", "FLEXBUS", "SDIO 3.0", "SPI", "I2C", "UART", "10-bit SARADC (4-ch)"]
+    package: "WBBGA333L (13.3 × 11.3 mm, 0.562 mm pitch)"
+    temperature: "-20 °C to 80 °C (TA)"
+  - name: "Rockchip RK3506J"
+    process_nm: 22
+    cpu:
+      clusters:
+        - { cores: 3, core: "Cortex-A7", max_ghz: 1.6 }
+      notes: "Industrial grade; Armv7-A, 128 KB shared L2"
+    mcu:
+      - { cores: 1, core: "Cortex-M0" }
+    memory:
+      types:
+        - { type: "DDR2", mts: 903 }
+        - { type: "DDR3", mts: 1500 }
+        - { type: "DDR3L", mts: 1500 }
+      bus_bits: 16
+      max_gb: 1
+      notes: "External 16-bit DRAM, 1 rank"
+    display:
+      max: "720p (2D RGA engine, no 3D GPU)"
+      outputs: ["Parallel/Serial MCU/RGB LCD (up to 24-bit RGB888)", "MIPI DSI (2-lane)", "QSPI"]
+    storage: ["eMMC 4.51", "SD 3.0 / MMC 4.51", "SPI NOR/NAND Flash"]
+    usb:
+      - { count: 2, version: "2.0", note: "OTG" }
+    ethernet:
+      - { count: 2, gbps: 0.1, note: "RMII with IEEE 1588 PTP" }
+    can: { count: 2, fd: true }
+    audio: ["5× SAI (I2S/PCM/TDM)", "PDM (8-ch)", "S/PDIF", "Audio DSM", "Audio ADC", "ASRC"]
+    io: ["Rockchip Matrix IO (RM_IO)", "DSMC", "FLEXBUS", "SDIO 3.0", "SPI", "I2C", "UART", "10-bit SARADC (4-ch)"]
+    package: "WBBGA333L (13.3 × 11.3 mm, 0.562 mm pitch)"
+    temperature: "-40 °C to 85 °C (TA)"
+  - name: "Rockchip RK3506G2"
+    process_nm: 22
+    cpu:
+      clusters:
+        - { cores: 3, core: "Cortex-A7", max_ghz: 1.2 }
+      notes: "SiP variant with 128 MB integrated DDR3L; 128 KB shared L2"
+    mcu:
+      - { cores: 1, core: "Cortex-M0" }
+    memory:
+      types:
+        - { type: "DDR3L", mts: 1500 }
+      notes: "Integrated 128 MB SiP DDR3L"
+    display:
+      max: "720p (2D RGA engine, no 3D GPU)"
+      outputs: ["Parallel/Serial MCU/RGB LCD", "MIPI DSI (2-lane)", "QSPI"]
+    storage: ["eMMC 4.51", "SD 3.0 / MMC 4.51", "SPI NOR/NAND Flash"]
+    usb:
+      - { count: 2, version: "2.0", note: "OTG" }
+    ethernet:
+      - { count: 2, gbps: 0.1, note: "RMII with IEEE 1588 PTP" }
+    can: { count: 2, fd: true }
+    audio: ["5× SAI (I2S/PCM/TDM)", "PDM (8-ch)", "S/PDIF", "Audio DSM", "Audio ADC", "ASRC"]
+    io: ["Rockchip Matrix IO (RM_IO)", "DSMC", "FLEXBUS", "SDIO 3.0", "SPI", "I2C", "UART", "10-bit SARADC"]
+    package: "QFN128L (12.3 × 12.3 mm, 0.35 mm pitch)"
+    temperature: "-20 °C to 80 °C (TA)"
+  - name: "Rockchip RK3506G1"
+    process_nm: 22
+    cpu:
+      clusters:
+        - { cores: 3, core: "Cortex-A7", max_ghz: 1.2 }
+      notes: "SiP variant with 64 MB integrated DDR2; 128 KB shared L2"
+    mcu:
+      - { cores: 1, core: "Cortex-M0" }
+    memory:
+      types:
+        - { type: "DDR2", mts: 903 }
+      notes: "Integrated 64 MB SiP DDR2"
+    display:
+      max: "720p (2D RGA engine, no 3D GPU)"
+      outputs: ["Parallel/Serial MCU/RGB LCD", "MIPI DSI (2-lane)", "QSPI"]
+    storage: ["eMMC 4.51", "SD 3.0 / MMC 4.51", "SPI NOR/NAND Flash"]
+    usb:
+      - { count: 2, version: "2.0", note: "OTG" }
+    ethernet:
+      - { count: 2, gbps: 0.1, note: "RMII with IEEE 1588 PTP" }
+    can: { count: 2, fd: true }
+    audio: ["5× SAI (I2S/PCM/TDM)", "PDM (8-ch)", "S/PDIF", "Audio DSM", "Audio ADC", "ASRC"]
+    io: ["Rockchip Matrix IO (RM_IO)", "DSMC", "FLEXBUS", "SDIO 3.0", "SPI", "I2C", "UART", "10-bit SARADC"]
+    package: "QFN128L (12.3 × 12.3 mm, 0.35 mm pitch)"
+    temperature: "-20 °C to 80 °C (TA)"

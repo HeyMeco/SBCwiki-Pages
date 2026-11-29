@@ -1,0 +1,44 @@
+# Rockchip/RK3576J specifications, rendered by {{< soc-specs >}} in _index.md.
+# Schema: layouts/shortcodes/soc-specs.html in the SBCwiki repo. Numbers are bare, in the unit the key names.
+# Source: Rockchip RK3576J Datasheet V1.1 (https://rockchip.fr/RK3576J%20datasheet%20V1.1.pdf).
+
+parts:
+  - name: "Rockchip RK3576J"
+    process_nm: 8
+    cpu:
+      clusters:
+        - { cores: 4, core: "Cortex-A72", max_ghz: 2.2 }
+        - { cores: 4, core: "Cortex-A53", max_ghz: 1.8 }
+    mcu:
+      - { cores: 1, core: "Cortex-M0" }
+    memory:
+      types:
+        - { type: "LPDDR4", mts: 4266 }
+        - { type: "LPDDR4X", mts: 4266 }
+        - { type: "LPDDR5", mts: 4800 }
+      bus_bits: 32
+      max_gb: 16
+    gpu:
+      name: "Mali-G52 MC3"
+      vendor_apis: { opengl_es: "1.1/2.0/3.2", vulkan: "1.2", opencl: "2.1" }
+    npu:
+      tops: 6
+      tops_precision: "INT8"
+      datatypes: ["INT4", "INT8", "INT16", "FP16", "BF16", "TF32"]
+    vpu:
+      decode:
+        - { res: "8K", fps: 30, codecs: ["H.265", "VP9", "AV1", "AVS2"], note: "or 4K@120fps" }
+        - { res: "4K", fps: 60, codecs: ["H.264"] }
+      encode:
+        - { res: "4K", fps: 60, codecs: ["H.264", "H.265"] }
+    isp:
+      max_mp: 16
+    storage: ["UFS 2.0 (HS-G3)", "eMMC 5.1", "SD 3.0 / MMC 4.51", "FSPI"]
+    pcie:
+      - { count: 2, gen: "2.1", lanes: 1, note: "shared combo PHYs" }
+    sata: { count: 2, gen: "3.0" }
+    ethernet:
+      - { count: 2, gbps: 1, note: "GMAC RGMII/RMII" }
+    can: { count: 2, fd: true }
+    package: "FCCSP698L (16.1 × 17.2 mm, 0.55/0.60/0.65 mm pitch)"
+    temperature: "-40 °C to 85 °C (TA)"

@@ -1,5 +1,5 @@
 ---
-weight: 3
+weight: 11
 title: Rockchip RK3588s
 #bookCollapseSection: true
 bookHidden: true
@@ -23,6 +23,11 @@ Cost optimized [RK3588](/docs/soc-manufacturers/rockchip/rk3588) with reduced I/
 {{% details title="Block Diagram" open=true %}}
 ![RK3588 Block Diagram](RK3588S-Block-Diagram.jpeg?f=webp)
 {{% /details %}}
+
+---
+
+## Documentation
+- [RK3588S Datasheet V1.7](assets/RK3588S-Datasheet-V1.7.pdf)
 
 ---
 

@@ -1,0 +1,35 @@
+# Rockchip/RK3567 specifications, rendered by {{< soc-specs >}} in _index.md.
+# Schema: layouts/shortcodes/soc-specs.html in the SBCwiki repo. Numbers are bare, in the unit the key names.
+# Source: rockchip-linux/kernel develop-6.12 (arch/arm64/boot/dts/rockchip/rk3567.dtsi, derived from rk3568.dtsi).
+
+parts:
+  - name: "Rockchip RK3567"
+    process_nm: 22
+    cpu:
+      clusters:
+        - { cores: 4, core: "Cortex-A55", max_ghz: 2.0 }
+      notes: "Inherits RK3568 CPU/GPU/VPU base in rk3567.dtsi"
+    memory:
+      types: ["LPDDR4", "LPDDR4X", "LPDDR3", "DDR4", "DDR3", "DDR3L"]
+      bus_bits: 32
+    gpu:
+      name: "Mali-G52 2EE"
+      vendor_apis: { opengl_es: "1.1/2.0/3.2", vulkan: "1.1", opencl: "2.0" }
+    npu:
+      tops: 1
+      datatypes: ["INT8", "INT16", "FP16", "BFP16"]
+    vpu:
+      decode:
+        - { res: "4K", fps: 60, codecs: ["H.264", "H.265", "VP9"] }
+      encode:
+        - { res: "1080p", fps: 60, codecs: ["H.264", "H.265"] }
+    display:
+      outputs: ["HDMI 2.0", "eDP", "MIPI DSI", "Dual-channel LVDS", "RGB"]
+      notes: "EVB DTS profiles highlight single- and dual-channel LVDS"
+    pcie:
+      - { count: 1, gen: "2.1", lanes: 1, note: "PCIe 3.0 removed vs RK3568" }
+    usb:
+      - { count: 2, version: "3.0" }
+      - { count: 2, version: "2.0" }
+    other:
+      - { name: "Removed vs RK3568", value: "No PCIe 3.0, no SATA (sata0–sata2), no CAN (can0–can2)" }

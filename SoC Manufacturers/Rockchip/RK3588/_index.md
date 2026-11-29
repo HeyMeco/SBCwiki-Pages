@@ -1,5 +1,5 @@
 ---
-weight: 2
+weight: 10
 title: Rockchip RK3588
 #bookCollapseSection: true
 soc-series:
@@ -58,9 +58,14 @@ So an LPDDR4X-4266 board on the default blob runs at 4224 MT/s. The frequency is
 
 ## Variants
 
-- [RK3588s](variants/rk3588s/)
+- [RK3588s](variants/rk3588s/) — cost-optimized 17 × 17 mm variant with reduced I/O
+- [RK3588S2](variants/rk3588s2/) — revised RK3588S adding LPDDR5X support
+- [RK3588C](variants/rk3588c/) — NVR / NAS / edge-computing variant (17 × 19 mm, PCIe 3.0 + 2× GbE, LPDDR4/4X, no MIPI CSI/ISP)
+- [RK3588J](variants/rk3588j/) — industrial grade (-40 °C to 85 °C)
+- [RK3588M](variants/rk3588m/) — automotive grade (-40 °C to 85 °C, smart cockpit)
 
 ## Documentation
+- [RK3588 Datasheet V2.2](assets/RK3588-Datasheet-V2.2.pdf)
 - Technical Reference Manual
 
 ---

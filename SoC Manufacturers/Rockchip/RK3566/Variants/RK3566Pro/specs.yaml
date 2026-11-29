@@ -1,0 +1,23 @@
+# Rockchip/RK3566Pro specifications, rendered by {{< soc-specs >}} in _index.md.
+# Schema: layouts/shortcodes/soc-specs.html in the SBCwiki repo. Numbers are bare, in the unit the key names.
+# Source: rockchip-linux/kernel develop-6.12 (arch/arm64/boot/dts/rockchip/rk3566pro.dtsi).
+
+parts:
+  - name: "Rockchip RK3566Pro"
+    process_nm: 22
+    cpu:
+      clusters:
+        - { cores: 4, core: "Cortex-A55", max_ghz: 1.8 }
+    memory:
+      types: ["LPDDR4", "LPDDR4X"]
+      bus_bits: 32
+    gpu:
+      name: "Mali-G52 2EE"
+      vendor_apis: { opengl_es: "1.1/2.0/3.2", vulkan: "1.1", opencl: "2.0" }
+    vpu:
+      decode:
+        - { res: "4K", fps: 60, codecs: ["H.264", "H.265", "VP9"] }
+      encode:
+        - { res: "1080p", fps: 60, codecs: ["H.264", "H.265"] }
+    other:
+      - { name: "Differences vs RK3566", value: "Removes eDP output; USB DRD restricted to USB 2.0 high-speed; updated RKISP IQ feature mask (per rk3566pro.dtsi)" }

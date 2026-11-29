@@ -1,0 +1,54 @@
+# Rockchip/RK3582 specifications, rendered by {{< soc-specs >}} in _index.md.
+# Schema: layouts/shortcodes/soc-specs.html in the SBCwiki repo. Numbers are bare, in the unit the key names.
+# Source: Rockchip RK3582 Datasheet V1.1 (https://rockchip.fr/RK3582%20datasheet%20V1.1.pdf).
+
+parts:
+  - name: "Rockchip RK3582"
+    process_nm: 8
+    process_note: "LP"
+    cpu:
+      clusters:
+        - { cores: 2, core: "Cortex-A76" }
+        - { cores: 4, core: "Cortex-A55" }
+      notes: "512 KB L2 per A76, 128 KB L2 per A55, shared L3; Armv8-A with Neon and Crypto extensions"
+    mcu:
+      - { cores: 3, core: "Cortex-M0", note: "PMU, NPU, and DDR domains" }
+    memory:
+      types: ["LPDDR4", "LPDDR4X", "LPDDR5"]
+      bus_bits: 64
+      channels: 4
+      max_gb: 32
+      notes: "4× 16-bit channels; rkbin uses lp4_1848MHz / lp5_2112MHz blob"
+    npu:
+      tops: 5
+      tops_precision: "INT8"
+      datatypes: ["INT4", "INT8", "INT16", "FP16"]
+    vpu:
+      decode:
+        - { res: "8K", fps: 60, codecs: ["H.265", "VP9", "AVS2"] }
+        - { res: "8K", fps: 30, codecs: ["H.264"] }
+        - { res: "4K", fps: 60, codecs: ["AV1"] }
+      encode:
+        - { res: "8K", fps: 30, codecs: ["H.264", "H.265"] }
+      notes: "Hardware JPEG encoder/decoder; VPU core availability can vary by OTP fuse"
+    camera: ["2× MIPI D-PHY/C-PHY CSI (4-lane)", "2× MIPI CSI-2 D-PHY (2-lane, combinable to 1×4-lane)", "DVP (BT.601/BT.656/BT.1120)"]
+    display:
+      max: "8K@60 (VP0), up to 4 displays"
+      outputs: ["2× HDMI 2.1 / eDP 1.3 combo", "DP 1.4a (combo with USB 3.1)", "MIPI DSI", "BT.1120"]
+    storage: ["eMMC 5.1", "SD 3.0", "FSPI"]
+    pcie:
+      - { count: 2, gen: "2.1", lanes: 1, note: "RC only; Combo PIPE PHYs shared with SATA / USB 3.1" }
+    sata: { count: 2, gen: "3.1", note: "shared with Combo PIPE PHYs" }
+    usb:
+      - { count: 1, version: "3.1 Gen1", note: "OTG / Type-C DP Alt Mode" }
+      - { count: 1, version: "3.1 Gen1", note: "Host, combo with PCIe/SATA" }
+      - { count: 2, version: "2.0", note: "Host" }
+    ethernet:
+      - { count: 1, gbps: 1, note: "GMAC RGMII/RMII" }
+    can: { count: 3 }
+    audio: ["2× 8-ch I2S/PCM/TDM", "2× 2-ch I2S/PCM", "2× S/PDIF", "2× 8-ch PDM", "VAD"]
+    io: ["SDIO 3.0", "5× SPI", "9× I2C", "10× UART", "12-bit SARADC (6-ch)"]
+    package: "FCCSP1253L (17 × 17 mm, 0.4 mm pitch)"
+    temperature: "0 °C to 80 °C (TA)"
+    other:
+      - { name: "2D Graphics", value: "2D RGA engine + IEP; no 3D GPU" }
