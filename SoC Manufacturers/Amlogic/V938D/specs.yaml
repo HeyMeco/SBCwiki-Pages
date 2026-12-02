@@ -1,0 +1,32 @@
+# Amlogic/V938D specifications, rendered by {{< soc-specs >}} in _index.md.
+# Schema: layouts/shortcodes/soc-specs.html in the SBCwiki repo. Numbers are bare, in the unit the key names.
+# Source: ThunderSoft/Amlogic press release, 2026-12-01:
+# https://www.einpresswire.com/article/959960506/thundersoft-amlogic-collaborate-on-cost-effective-automotive-grade-smart-cockpit-controller-built-on-amlogic-v938d-soc
+# Structured fields only hold what that release states. The core split, GPU model, memory speed/capacity
+# and foundry are ASSUMED from the A311Y3 (see _index.md) and appear only in `notes`, marked as assumed,
+# so they do not feed the Compare pages. A311Y3 I/O (PCIe, HDMI, CAN FD, codecs) is left out entirely.
+
+parts:
+  - name: "Amlogic V938D"
+    process_nm: 6
+    cpu:
+      cores: 8
+      notes:
+        - "About 100K DMIPS (ThunderSoft/Amlogic figure)"
+        - "Assumed, not confirmed: 2× Cortex-A78 + 6× Cortex-A55, as on the A311Y3"
+    memory:
+      types: ["LPDDR5X"]
+      notes: "Assumed, not confirmed: up to 16 GB LPDDR5X-6400, as on the A311Y3"
+    gpu:
+      name: "Arm Mali (new generation)"
+      notes: "Model not published. Assumed, not confirmed: Mali-G625, as on the A311Y3"
+    npu:
+      name: "Amlogic in-house NPU"
+      tops: 8
+      notes: "8 TOPS quoted by a ThunderSoft VP. Assumed, not confirmed: the ADLA NPU of the A311Y3"
+    dsp: "HiFi 5 DSP"
+    display:
+      notes: "Multi-display, multi-system: IVI, instrument cluster, HUD and AVM (counts and interfaces not published)"
+    other:
+      - { name: "Target", value: "Automotive smart cockpit (IVI, cluster, HUD, AVM, DMS/OMS, AI voice)" }
+      - { name: "Foundry", value: "Not published. Assumed, not confirmed: TSMC, as on the A311Y3" }
