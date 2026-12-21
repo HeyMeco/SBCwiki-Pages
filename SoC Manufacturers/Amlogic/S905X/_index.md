@@ -1,5 +1,5 @@
 ---
-weight: 4
+weight: 5
 title: Amlogic S905X
 soc:
 - S905X

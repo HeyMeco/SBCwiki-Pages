@@ -1,0 +1,43 @@
+# Amlogic/V938D specifications, rendered by {{< soc-specs >}} in _index.md.
+# Schema: layouts/shortcodes/soc-specs.html in the SBCwiki repo. Numbers are bare, in the unit the key names.
+# Source: Amlogic product page (amlogic.com, Products/455) and the ThunderSoft cockpit controller release (2026-12-01).
+
+parts:
+  - name: "Amlogic V938D"
+    process_nm: 6
+    cpu:
+      clusters:
+        - { cores: 2, core: "Cortex-A78", note: "big" }
+        - { cores: 6, core: "Cortex-A55", note: "LITTLE" }
+      notes: "About 100K DMIPS (Amlogic); clocks not published"
+    memory:
+      types: [{ type: "LPDDR4", mts: 4266 }, { type: "LPDDR4X", mts: 4266 }, { type: "LPDDR5", mts: 6400 }, { type: "LPDDR5X", mts: 6400 }]
+    gpu:
+      name: "Mali-G625 MC1"
+    npu:
+      tops: 8
+    vpu:
+      decode:
+        - { res: "4K", fps: 120, codecs: ["H.265", "AV1", "VP9", "AVS3"] }
+        - { res: "4K", fps: 60, codecs: ["H.264"] }
+      encode:
+        - { res: "4K", fps: 60, codecs: ["H.264", "H.265"] }
+    isp: { max_mp: 16 }
+    camera: ["2× MIPI CSI-2 D-PHY (each 2× 2-lane or 1× 4-lane)"]
+    display:
+      max: "4K@60 + 2.5K@60 (dual display)"
+      outputs: ["HDMI 2.1 TX (4K@60)", "DP 1.4 4-lane (4K@60)", "eDP 1.4 4-lane (4K@60)", "V-by-One 8-lane (4K@60)", "MIPI DSI-2 2× 4-lane (2.5K@60)", "Dual-link LVDS (1080p@60)"]
+    storage: ["eMMC 5.1", "SDIO 3.0"]
+    pcie:
+      - { count: 1, gen: 3, lanes: 2 }
+      - { count: 1, gen: 2, note: "PCIe 2.1, combo with USB 3.0" }
+    usb:
+      - { count: 1, version: "3.0", note: "Type-C with DP Alt Mode" }
+      - { count: 1, version: "3.0", note: "combo with PCIe 2.1" }
+      - { count: 2, version: "2.0" }
+    ethernet: [{ count: 1, gbps: 2.5 }, { count: 1, gbps: 1 }]
+    io: ["HDMI 2.1 RX (4K@60 input)"]
+    dsp: "Cadence HiFi 5"
+    temperature: "AEC-Q100 Grade 2 (−40 °C to 105 °C ambient)"
+    other:
+      - { name: "Target", value: "Automotive cockpit: IVI, instrument cluster, HUD, surround view, DMS/OMS" }

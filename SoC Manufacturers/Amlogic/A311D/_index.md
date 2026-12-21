@@ -1,5 +1,5 @@
 ---
-weight: 1
+weight: 2
 title: Amlogic A311D
 soc:
 - A311D
