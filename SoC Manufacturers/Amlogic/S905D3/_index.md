@@ -1,5 +1,5 @@
 ---
-weight: 3
+weight: 4
 title: Amlogic S905D3
 soc:
 - S905D3

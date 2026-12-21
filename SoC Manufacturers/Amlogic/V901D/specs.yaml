@@ -1,0 +1,42 @@
+# Amlogic/V901D specifications, rendered by {{< soc-specs >}} in _index.md.
+# Schema: layouts/shortcodes/soc-specs.html in the SBCwiki repo. Numbers are bare, in the unit the key names.
+# Source: Amlogic product page (amlogic.com, Products/419).
+
+parts:
+  - name: "Amlogic V901D"
+    process_nm: 12
+    cpu:
+      clusters:
+        - { cores: 4, core: "Cortex-A55" }
+      notes: "Clocks not published"
+    memory:
+      types: ["DDR3", "DDR4", "LPDDR3", "LPDDR4"]
+      bus_bits: 32
+    gpu:
+      name: "Mali-G31 MP2"
+    npu:
+      tops: 1
+    vpu:
+      decode:
+        - { res: "4K", fps: 60, codecs: ["AV1", "H.265", "VP9", "AVS2"] }
+        - { res: "4K", fps: 30, codecs: ["H.264"] }
+      encode:
+        - { res: "1080p", fps: 30, codecs: ["H.264"] }
+      notes:
+        - "4K@60 decode is 10-bit; VP9 Profile 2"
+        - "HDR: Dolby Vision, HDR10/10+, HLG, Prime HDR"
+        - "10th-gen TruLife picture-quality engine"
+    display:
+      outputs: ["V-by-One", "LVDS", "CVBS", "4K TCON"]
+    storage: ["eMMC 5.0", "SLC NAND"]
+    pcie:
+      - { count: 1, gen: 2, note: "instead of USB 3.0" }
+    usb:
+      - { count: 1, version: "3.0", note: "or PCIe 2.0 + a 2nd USB 2.0 host" }
+      - { count: 1, version: "2.0", note: "OTG" }
+    ethernet: [{ count: 1, gbps: 1, note: "AVB; integrated 10/100 PHY" }]
+    io: ["3× HDMI 2.1 RX (EMP, ALLM)", "2× CVBS in"]
+    audio: ["Stereo DACs", "S/PDIF in and out", "8-channel PDM", "I2S in and out", "HDMI eARC", "VAD, EQ/DRC"]
+    dsp: "Cadence HiFi 4"
+    other:
+      - { name: "Target", value: "Automotive in-vehicle infotainment (IVI)" }

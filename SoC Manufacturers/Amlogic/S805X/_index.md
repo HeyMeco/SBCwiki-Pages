@@ -1,5 +1,5 @@
 ---
-weight: 6
+weight: 7
 title: Amlogic S805X
 soc:
 - S805X

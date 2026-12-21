@@ -1,5 +1,5 @@
 ---
-weight: 4
+weight: 5
 title: Amlogic S905Y2
 soc:
 - S905Y2
