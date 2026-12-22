@@ -52,7 +52,7 @@ All Armv8-A and newer cores, plus the older Cortex-A, Cortex-R real-time and Cor
 
 {{< generation-table "2026" >}}
 
-> **Note:** The 2026 **C2** cluster has only two cores: C2-Ultra and C2-Pro. C2-Pro uses the same microarchitecture as C1-Pro. C2 has no Premium or Nano core, and Arm dropped the "Lumex" platform name.
+> **Note:** Arm's [C2 CPU cluster](https://www.arm.com/products/silicon-ip-cpu/c2-cpu-cluster) (2026) combines C2-Ultra and C2-Pro. C2-Pro uses the same microarchitecture as C1-Pro. The cluster is part of Arm's CSS for Mobile 2 platform, the follow-on to 2025's Lumex.
 
 ### 2025
 

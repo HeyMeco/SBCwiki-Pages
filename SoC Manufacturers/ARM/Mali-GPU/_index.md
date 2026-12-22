@@ -96,7 +96,17 @@ Mali is ARM's family of graphics processing units (GPUs) designed for mobile and
 {{< generation-table "2026" >}}
 
  
-> The Mali G2 Ultra NX (will exist as a 12 and 16 core variant) according to Genshin Impact's Vulkan whitelist
+> **NX** marks GPUs with Arm's neural accelerator built in. It is used for Neural Super Sampling (NSS), Neural Frame Rate Upscaling (NFRU) and Neural Super Sampling Denoising (NSSD).
+>
+> | Tier | Shader cores | NX | Ray tracing |
+> |---|---|---|---|
+> | G2-Ultra NX | 10–24 | Required (at least one NX core) | Optional |
+> | G2-Premium / Premium NX | 6–9 | Optional | Optional |
+> | G2-Pro / Pro NX | Up to 5 | Optional | Not stated |
+>
+> Tier details: [Android Authority](https://www.androidauthority.com/arm-mali-g2-ultra-deep-dive-3706351/). Genshin Impact's Vulkan whitelist lists 12 and 16 core variants of the G2-Ultra NX.
+>
+> The G2-Ultra NX has a third-generation ray tracing unit with hardware Opacity Micromaps, which Arm says cuts ray tracing workload by up to 70%. Against the Mali G1-Ultra, Arm claims up to 14% higher sustained gaming performance and up to 24% higher peak benchmark performance ([Arm](https://www.arm.com/products/silicon-ip-multimedia/gpu/mali-g2-ultra-nx)).
 >
 > The Mali TMAX / TMEX Immortalis also comes from the GI's Vulkan whitelist and there is no further information about it yet
 >

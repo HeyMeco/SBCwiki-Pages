@@ -23,12 +23,12 @@ groups:
         class: "Flagship"
       - name: "Mali G2-Premium-NX"
         aliases: ["Mali G2-Premium", "Mali-G2 Premium", "Mali-G2-Premium"]
-        display: "Mali G2-Premium-NX"
+        display: "Mali G2-Premium / Premium-NX"
         arch: "\"6th Gen\" Magni (v15)"
         class: "Mid-Range"
       - name: "Mali G2-Pro-NX"
         aliases: ["Mali G2-Pro", "Mali-G2 Pro", "Mali-G2-Pro"]
-        display: "Mali G2-Pro-NX"
+        display: "Mali G2-Pro / Pro-NX"
         arch: "\"6th Gen\" Magni (v15)"
         class: "Entry"
       - name: "Mali TMEX (Immortalis)"

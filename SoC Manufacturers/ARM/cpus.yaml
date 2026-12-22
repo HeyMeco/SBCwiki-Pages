@@ -23,7 +23,7 @@ groups:
         class: "Flagship"
         trm: "https://developer.arm.com/documentation/109736"
       - name: "C2-Pro"
-        isa: "Armv9.3-A"
+        isa: "Armv9.3-A"  # inferred: Arm says it shares C1-Pro's microarchitecture
         class: "Performance"
   - anchor: "2025"
     year: 2025

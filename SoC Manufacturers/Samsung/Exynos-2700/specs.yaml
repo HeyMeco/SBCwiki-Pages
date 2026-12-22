@@ -6,7 +6,7 @@
 parts:
   - name: "Samsung Exynos 2700"
     process_nm: 2
-    process_note: "2nd-gen GAA, SF2P"
+    process_note: "2nd-gen GAA"
     cpu:
       clusters:
         - { cores: 1, core: "C2-Ultra", max_ghz: 4.24, note: "prime" }
