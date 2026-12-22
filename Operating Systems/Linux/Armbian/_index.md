@@ -19,9 +19,12 @@ boards:
 - Libre-ALL-H3-CC
 - NVIDIA-Jetson-Nano-DevKit
 - OrangePi-5
+- OrangePi-5-Plus
+- OrangePi-6
 - Radxa-Cubie-A5E
 - Dragon-Q6A
 - Dragon-Q8B
+- Radxa-E54C
 - Radxa-NIO-12L
 - Radxa-Rock-2A
 - Radxa-Rock-2F
@@ -138,10 +141,13 @@ Boards with an Armbian image, from the [Armbian board pages](https://www.armbian
 | [Minisforum MS-R1](/docs/soc-manufacturers/cix/cd8180-p1/boards/minisforum-ms-r1/) | [`cix-acpi`](https://www.armbian.com/boards/cix-acpi) |
 | [NVIDIA Jetson Nano Developer Kit](/docs/soc-manufacturers/nvidia/tegra-x1/boards/nvidia-jetson-nano-devkit/) | [`jetson-nano`](https://www.armbian.com/boards/jetson-nano) |
 | [Orange Pi 5](/docs/soc-manufacturers/rockchip/rk3588/variants/rk3588s/boards/orangepi-5/) | [`orangepi5`](https://www.armbian.com/boards/orangepi5) |
+| [Orange Pi 5 Plus](/docs/soc-manufacturers/rockchip/rk3588/boards/orangepi-5-plus/) | [`orangepi5-plus`](https://www.armbian.com/boards/orangepi5-plus) |
+| [Orange Pi 6](/docs/soc-manufacturers/cix/cd8180-p1/boards/orangepi-6/) | [`orangepi6`](https://www.armbian.com/boards/orangepi6) |
 | [Orange Pi 6 Plus](/docs/soc-manufacturers/cix/cd8180-p1/boards/orangepi-6-plus/) | [`cix-acpi`](https://www.armbian.com/boards/cix-acpi) |
 | [Radxa Cubie A5E](/docs/soc-manufacturers/allwinner/a527/boards/radxa-cubie-a5e/) | [`radxa-cubie-a5e`](https://www.armbian.com/boards/radxa-cubie-a5e) |
 | [Radxa Dragon Q6A](/docs/soc-manufacturers/qualcomm/dragonwing-6490/boards/radxa-dragon-q6a/) | [`radxa-dragon-q6a`](https://www.armbian.com/boards/radxa-dragon-q6a) |
 | [Radxa Dragon Q8B](/docs/soc-manufacturers/qualcomm/sc8280xp/boards/radxa-dragon-q8b/) | [`radxa-dragon-q8b`](https://www.armbian.com/boards/radxa-dragon-q8b) |
+| [Radxa E54C](/docs/soc-manufacturers/rockchip/rk3582/boards/radxa-e54c/) | [`radxa-e54c`](https://www.armbian.com/boards/radxa-e54c) |
 | [Radxa NIO 12L](/docs/soc-manufacturers/mediatek/genio-1200/boards/radxa-nio-12l/) | [`radxa-nio-12l`](https://www.armbian.com/boards/radxa-nio-12l) |
 | [Radxa Orion O6](/docs/soc-manufacturers/cix/cd8180-p1/boards/radxa-orion-o6/) | [`cix-acpi`](https://www.armbian.com/boards/cix-acpi) |
 | [Radxa Orion O6N](/docs/soc-manufacturers/cix/cd8180-p1/boards/radxa-orion-o6n/) | [`cix-acpi`](https://www.armbian.com/boards/cix-acpi) |

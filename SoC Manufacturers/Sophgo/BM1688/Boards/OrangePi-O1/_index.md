@@ -9,6 +9,7 @@ boards:
 - OrangePi-O1
 board-vendor:
 - OrangePi
+release: "2026-10"
 summary: "Orange Pi O1 single-board computer - Sophgo BM1688 octa-core with 16 TOPS TPU, 8 or 16 GB LPDDR4/4X, M.2 NVMe, SATA, dual GbE, Wi-Fi 6E, 4G/5G."
 images:
 - images/orangepi-o1-01.webp

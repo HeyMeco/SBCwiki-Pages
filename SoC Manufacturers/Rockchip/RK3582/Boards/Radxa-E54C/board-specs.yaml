@@ -1,0 +1,30 @@
+# Radxa E54C board specifications, rendered with its SoC table by {{< board-specs >}} in _index.md.
+# Schema: layouts/shortcodes/board-specs.html in the SBCwiki repo. Numbers are bare, in the unit the key names.
+
+soc:
+  name: "Rockchip RK3582"
+memory:
+  types: ["LPDDR4"]
+  sizes_gb: [2, 4, 8, 16, 32]
+storage: ["Optional onboard eMMC (8/16/32/64/128 GB)", "Optional SPI flash", "microSD", "M.2 M-Key 2280 NVMe (PCIe 2.1 x1)"]
+pcie:
+  - { count: 1, slot: "M.2 M-Key 2280", gen: "2.1", lanes: 1, note: "NVMe SSD only; M.2 SATA SSDs not supported" }
+usb:
+  - { count: 1, version: "3.0", connector: "Type-C", note: "OTG, DisplayPort Alt Mode, UART debug (DP and USB 3.0 mutually exclusive)" }
+  - { count: 1, version: "3.0", connector: "Type-A", note: "Host" }
+  - { count: 2, version: "2.0", connector: "Type-A", note: "Host" }
+ethernet:
+  - { count: 4, gbps: 1, note: "via RTL8367RB switch sharing a single 1 Gbps GMAC1 RGMII uplink" }
+display:
+  outputs: ["1× HDMI 2.1 (up to 8K@30 / 4K@60)", "1× DisplayPort via USB Type-C"]
+gpio: "14-pin 2.54 mm header (SPI, UART, 2× I2C, 5 V, 3.3 V)"
+power: "12 V DC (5.5 × 2.5 mm barrel jack; 12 V / 2 A or 3 A recommended)"
+rtc: "2-pin 1.25 mm RTC battery connector"
+cooling: "Optional aluminum alloy passive case; 2-pin 1.25 mm 5 V fan header"
+enclosure: "Optional aluminum alloy case"
+form_factor: "Compact router / network board (PCB 100 × 74 mm)"
+dimensions_mm: { w: 130, h: 85, d: 24 }
+temperature: "0 °C to 70 °C"
+other:
+  - { name: "Buttons", value: "Power, Maskrom, User" }
+  - { name: "Lifecycle", value: "Supply guaranteed until at least September 2034" }
