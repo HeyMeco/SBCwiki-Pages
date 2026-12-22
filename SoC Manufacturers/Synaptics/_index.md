@@ -1,6 +1,6 @@
 ---
 menuStripPrefix: "Synaptics "
-weight: 14
+weight: 15
 title: Synaptics
 icon: /assets/synaptics/Synaptics-Logo.png
 categories:

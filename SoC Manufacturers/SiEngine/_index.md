@@ -1,6 +1,6 @@
 ---
 menuStripPrefix: "SiEngine "
-weight: 12
+weight: 13
 title: SiEngine
 icon: /assets/siengine/SiEngine-Logo.png
 categories:

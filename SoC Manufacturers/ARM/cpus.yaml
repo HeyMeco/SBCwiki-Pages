@@ -22,6 +22,9 @@ groups:
         isa: "Armv9.3-A"
         class: "Flagship"
         trm: "https://developer.arm.com/documentation/109736"
+      - name: "C2-Pro"
+        isa: "Armv9.3-A"
+        class: "Performance"
   - anchor: "2025"
     year: 2025
     entries:

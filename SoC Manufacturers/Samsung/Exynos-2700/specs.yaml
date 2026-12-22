@@ -1,0 +1,35 @@
+# Samsung/Exynos-2700 specifications, rendered by {{< soc-specs >}} in _index.md.
+# Schema: layouts/shortcodes/soc-specs.html in the SBCwiki repo. Numbers are bare, in the unit the key names.
+# Source: Samsung Exynos 2700 product page and its spec list (semiconductor.samsung.com, 2026-12-22).
+# Some press reports list the 2.88 GHz cores as C1-Pro. Samsung's spec list says C2-Pro.
+
+parts:
+  - name: "Samsung Exynos 2700"
+    process_nm: 2
+    process_note: "2nd-gen GAA, SF2P"
+    cpu:
+      clusters:
+        - { cores: 1, core: "C2-Ultra", max_ghz: 4.24, note: "prime" }
+        - { cores: 1, core: "C2-Ultra", max_ghz: 3.36 }
+        - { cores: 4, core: "C2-Pro", max_ghz: 3.74 }
+        - { cores: 4, core: "C2-Pro", max_ghz: 2.88 }
+      notes: "Arm C2 cluster with 2× SME2 units"
+    memory:
+      types: ["LPDDR5X"]
+      notes: "Side-by-Side packaging (DRAM beside the SoC, not stacked)"
+    gpu:
+      name: "Xclipse 970"
+      notes: "WMMA matrix accelerator; ENSS 2.0 AI upscaling"
+    npu:
+      notes: "40K MAC NPU; TOPS not published"
+    vpu:
+      decode: [{ res: "8K", fps: 60, codecs: ["H.265", "H.264", "VP9", "AV1", "APV"] }]
+      encode: [{ res: "8K", fps: 30, codecs: ["APV"] }]
+      notes: "Samsung lists the codecs (HEVC, H.264, VP9, AV1, APV) without saying which ones it can decode or encode. Only APV encoding at 8K@30 is confirmed."
+    isp: { max_mp: 320 }
+    camera: ["Single camera 320 MP (max)", "Single camera 108 MP @30 fps", "Dual camera 64 MP + 32 MP"]
+    display: { max: "4K / WQUXGA @120 Hz" }
+    storage: ["UFS 4.1", "UFS 5.0"]
+    availability: "Mass production (December 2026)"
+    other:
+      - { name: "Target", value: "Flagship smartphones" }

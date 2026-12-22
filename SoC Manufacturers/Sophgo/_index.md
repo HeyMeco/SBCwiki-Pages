@@ -1,6 +1,6 @@
 ---
 menuStripPrefix: "Sophgo "
-weight: 13
+weight: 14
 title: Sophgo
 icon: /assets/sophgo/Sophgo-Logo.png
 categories:

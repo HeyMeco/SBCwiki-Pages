@@ -1,6 +1,6 @@
 ---
 menuStripPrefix: "TI "
-weight: 15
+weight: 16
 title: Texas Instruments
 icon: /assets/ti/TexasInstruments-Logo.png
 categories:
