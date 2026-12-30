@@ -4,6 +4,7 @@
 
 parts:
   - name: "Snapdragon 8cx Gen 3"
+    codename: "Makena"
     process_nm: 5
     cpu:
       clusters:
