@@ -1,0 +1,34 @@
+# Radxa Fogwise AIRbox Q900 board specifications, rendered with its SoC table by {{< board-specs >}} in _index.md.
+# Schema: layouts/shortcodes/board-specs.html in the SBCwiki repo. Numbers are bare, in the unit the key names.
+
+soc:
+  name: "Qualcomm Dragonwing IQ-9075 (QCS9075)"
+memory:
+  types: [{ type: "LPDDR5", mts: 6400 }]
+  bus_bits: 96
+  sizes_gb: [36]
+  ecc: "inline"
+storage: ["128 GB UFS 3.1 onboard (Gear 4, 2-lane)", "32 MB SPI flash", "eMMC / UFS module connector", "M.2 M-Key 2230 NVMe (PCIe Gen 4 x4)"]
+pcie:
+  - { count: 1, slot: "M.2 M-Key 2230", gen: 4, lanes: 4, note: "NVMe SSD" }
+  - { count: 1, slot: "Mini PCIe", note: "Wi-Fi / Bluetooth or 4G / 5G module" }
+usb:
+  - { count: 1, version: "3.1 Gen2", connector: "Type-A", note: "Host" }
+  - { count: 1, version: "3.1 Gen2", connector: "Type-A", note: "OTG, used for flashing in EDL mode" }
+ethernet:
+  - { count: 2, gbps: 2.5, note: "RJ45, QCA8081 PHYs, TSN" }
+wifi: "Wi-Fi 6 (RTL8852BE Mini PCIe module)"
+bluetooth: "5.4 (RTL8852BE Mini PCIe module)"
+display:
+  outputs: ["1× HDMI 2.0 (4K@60)"]
+debugging: "USB Type-C serial console"
+power: "12 V / 5.4 A DC (5.5 × 2.5 mm barrel jack)"
+rtc: "RTC battery connector"
+cooling: "Aluminum heatsink case with built-in PWM fan"
+enclosure: "Aluminum alloy case"
+dimensions_mm: { w: 104, h: 84, d: 45 }
+temperature: "0 °C to 60 °C"
+other:
+  - { name: "Mobile network", value: "Nano SIM slot, for 4G / 5G Mini PCIe modules" }
+  - { name: "Antennas", value: "Up to 3 external antennas" }
+  - { name: "Buttons", value: "Power off, EDL" }
